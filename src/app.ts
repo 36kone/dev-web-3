@@ -1,7 +1,7 @@
 import express from 'express'
 import type { Express } from 'express'
 import cors from 'cors'
-import router from './routes'
+import routes from './routes'
 
 class App {
     public server: Express
@@ -19,7 +19,7 @@ class App {
     }
 
     private routes(): void {
-        this.server.use("/api/v1", router)
+        this.server.use("/api/v1", routes)
     }
 }
 

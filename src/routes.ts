@@ -1,9 +1,12 @@
 import { Router } from 'express'
+import categoryRoutes from './modules/category/category.routes'
 
-const router = Router()
+const routes = Router()
 
-router.get('/', (req, res) => {
+routes.get('/', (req, res) => {
     return res.status(200).json({ message: 'Hello World!' })
 })
 
-export default router
+routes.use('/categories', categoryRoutes)
+
+export default routes
